@@ -3,7 +3,7 @@ import type { CSSProperties } from 'react';
 import { Instagram, MapPin } from 'lucide-react';
 import { FaWhatsapp } from 'react-icons/fa6';
 import DomScrollMotion from '@/components/dom-scroll-motion';
-import { correctBagoNomenclature, DEFAULT_DOM_SETTINGS, instagramLabel, type DomFeature, type DomSettings } from '@/lib/dom-data';
+import { correctBagoNomenclature, instagramLabel, type DomFeature, type DomSettings } from '@/lib/dom-data';
 import { contactAddress, contactMapsEmbedHref, contactMapsHref } from '@/lib/dom-data';
 import { DEFAULT_CULTURE_CONTENT, type CultureBlock, type CultureTopic } from '@/lib/dom-culture';
 
@@ -44,8 +44,6 @@ const instagramHref = (value: string) => {
   return name ? `https://www.instagram.com/${encodeURIComponent(name)}/` : '';
 };
 
-const defaultArea = DEFAULT_DOM_SETTINGS;
-
 export default function DomHome({ featured, settings, culture = DEFAULT_CULTURE_CONTENT }: Props) {
   const desktop = settings.home_banner_desktop_url || '';
   const mobile = settings.home_banner_mobile_url || '';
@@ -54,15 +52,9 @@ export default function DomHome({ featured, settings, culture = DEFAULT_CULTURE_
   const instagram = instagramHref(settings.instagram);
   const hasAddress = Boolean(settings.address.trim() && settings.city.trim() && settings.state.trim());
   const mainFeatures = featured.filter(item => item.is_active).sort((a, b) => a.position - b.position).slice(0, 10);
-  const clickStyle = {
-    '--desktop-left': `${settings.banner_desktop_cta_left ?? defaultArea.banner_desktop_cta_left}%`,
-    '--desktop-top': `${settings.banner_desktop_cta_top ?? defaultArea.banner_desktop_cta_top}%`,
-    '--desktop-width': `${settings.banner_desktop_cta_width ?? defaultArea.banner_desktop_cta_width}%`,
-    '--desktop-height': `${settings.banner_desktop_cta_height ?? defaultArea.banner_desktop_cta_height}%`,
-    '--mobile-left': `${settings.banner_mobile_cta_left ?? defaultArea.banner_mobile_cta_left}%`,
-    '--mobile-top': `${settings.banner_mobile_cta_top ?? defaultArea.banner_mobile_cta_top}%`,
-    '--mobile-width': `${settings.banner_mobile_cta_width ?? defaultArea.banner_mobile_cta_width}%`,
-    '--mobile-height': `${settings.banner_mobile_cta_height ?? defaultArea.banner_mobile_cta_height}%`,
+  const heroButtonPosition = {
+    '--desktop-left': '11.8%', '--desktop-top': '59.7%', '--desktop-width': '39.3%', '--desktop-height': '16.1%',
+    '--mobile-left': '10.9%', '--mobile-top': '81.6%', '--mobile-width': '78.1%', '--mobile-height': '13.3%',
   } as CSSProperties;
   const logoData = { '@context': 'https://schema.org', '@type': 'Organization', name: 'Dom Cossé Avios de Mate', url: 'https://domcosse.com.br', logo: 'https://domcosse.com.br/dom-cosse-logo.webp' };
   return <div className="dc-home">
@@ -87,7 +79,7 @@ export default function DomHome({ featured, settings, culture = DEFAULT_CULTURE_
           <source type="image/webp" srcSet="/banners/banner-desktop.webp"/>
           <img src="/banners/banner-desktop.jpg" width="1674" height="940" alt="Dom Cossé Avios de Mate — cuia de porongo com virola em alpaca e bomba artesanal ao pôr do sol" loading="eager" fetchPriority="high" decoding="async"/>
         </picture>
-        <a className="dc-cover-hotspot" style={clickStyle} href={primary} target="_blank" rel="noopener noreferrer" aria-label="Fale conosco pelo WhatsApp"><span>Fale conosco pelo WhatsApp</span></a>
+        <a className="dc-cover-hotspot" style={heroButtonPosition} href={primary} target="_blank" rel="noopener noreferrer" aria-label="Fale conosco pelo WhatsApp"><span>FALE CONOSCO</span></a>
       </section>
 
       <div className="dc-home-content">
